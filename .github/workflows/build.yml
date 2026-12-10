@@ -56,12 +56,12 @@ jobs:
             -keystore "$RUNNER_TEMP/rel.jks" \
             -alias mibridge \
             -keyalg RSA -keysize 2048 -validity 10000 \
-            -storepass mibridge_store -keypass mibridge_key \
+            -storetype PKCS12 -storepass mibridge123 -keypass mibridge123 \
             -dname "CN=MiBridge, OU=Dev, O=MiBridge, L=City, ST=State, C=CN"
           echo "MIBRIDGE_KEYSTORE=$RUNNER_TEMP/rel.jks" >> "$GITHUB_ENV"
-          echo "MIBRIDGE_STORE_PASS=mibridge_store" >> "$GITHUB_ENV"
+          echo "MIBRIDGE_STORE_PASS=mibridge123" >> "$GITHUB_ENV"
           echo "MIBRIDGE_KEY_ALIAS=mibridge" >> "$GITHUB_ENV"
-          echo "MIBRIDGE_KEY_PASS=mibridge_key" >> "$GITHUB_ENV"
+          echo "MIBRIDGE_KEY_PASS=mibridge123" >> "$GITHUB_ENV"
 
       - name: Build release APK
         run: ./gradlew :app:assembleRelease --stacktrace --no-daemon
