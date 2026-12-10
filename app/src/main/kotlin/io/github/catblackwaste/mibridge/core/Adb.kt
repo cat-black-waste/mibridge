@@ -117,7 +117,7 @@ class AdbConnection(
         return id
     }
 
-    private fun writeMessage(cmd: Int, arg0: Int, arg1: Int, data: ByteArray) {
+    internal fun writeMessage(cmd: Int, arg0: Int, arg1: Int, data: ByteArray) {
         var checksum = 0
         for (b in data) {
             checksum = (checksum + (b.toInt() and 0xff)) and 0xffffffff.toInt()
