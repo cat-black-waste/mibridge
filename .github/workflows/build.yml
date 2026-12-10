@@ -25,13 +25,21 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Accept SDK licenses and install platform
+      - name: Prepare Android SDK
         run: |
-          yes | sdkmanager --licenses >/dev/null 2>&1 || true
-          sdkmanager --list_installed | head -20 || true
+          # 这一版 runner 自带 Android SDK，不再依赖第三方 action（v3 在此环境会失败）
+          ANDROID_HOME="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$ANDROID_HOME" >> "$GITHUB_ENV"
+          ls "$ANDROID_HOME" || true
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [ -x "$SDKM" ]; then
+            yes | "$SDKM" --licenses >/dev/null 2>&1 || true
+            "$SDKM" --list_installed 2>/dev/null | head -10 || true
+          else
+            echo "没有预装 cmdline-tools，交给 AGP 自动下载"
+          fi
+          echo "android.builder.sdkDownload=true" >> gradle.properties
 
       - name: Cache Gradle
         uses: actions/cache@v4
